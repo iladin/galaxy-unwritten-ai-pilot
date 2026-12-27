@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RED, a local AI wingman</title>
+<meta name="description" content="An AI companion for Galaxy Unwritten that runs on your processor. Offline, free, and it leaves your graphics memory to the game.">
+<meta property="og:title" content="RED, a local AI wingman for Galaxy Unwritten">
+<meta property="og:description" content="Talk to your wingman in plain words. Runs on your processor, offline, with no graphics memory.">
+<meta property="og:image" content="https://iladin.github.io/galaxy-unwritten-ai-pilot/preview.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c9211e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c9211e'/%3E%3Cpath d='M16 4l4 11 8 8-9-2-3 6-3-6-9 2 8-8z' fill='%23fff0ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hero">
+  <canvas id="sky" role="img" aria-label="Your ship and two wingmen, Lancer and Kestrel, in front of a large planet, with two enemy ships and a station nearby"></canvas>
+  <nav>
+    <a class="brand" href="#hero">RED</a>
+    <a href="#how">How it works</a><a href="#models">Models</a><a href="#start">Set up</a>
+    <a href="https://github.com/iladin/galaxy-unwritten-ai-pilot">GitHub</a>
+  </nav>
+  <header>
+    <h1>Your wingman runs on your own PC</h1>
+    <p>RED is an AI companion for Galaxy Unwritten. Tell it what you want in plain words and it leads your ships. It works offline and leaves your graphics memory to the game.</p>
+    <p class="cta"><a class="btn" href="#start">Set it up</a><a class="btn ghost" href="https://github.com/iladin/galaxy-unwritten-ai-pilot">See the code</a></p>
+  </header>
+  <div id="radio">
+    <div id="talk" aria-live="polite"><p id="you"></p><p id="red"></p><p id="meta"></p></div>
+    <div id="lines" role="group" aria-label="Pick something to say to RED"></div>
+    <p class="note">Pick a line. The answers, orders and times were recorded from the real model. The flying here is a drawing.</p>
+  </div>
+</div>
+
+<main>
+<section id="how" class="band pale">
+  <h2>A small model with one small job</h2>
+  <p class="lead">Small models are quick but muddle long instructions. So RED's model only decides which order you mean, and ordinary code does everything else.</p>
+  <div class="split">
+    <p class="say">“Lancer, cover me and Kestrel dock at the outpost”</p>
+    <div class="step"><h3>Code finds the ships</h3><p><b>Lancer</b> cover me</p><p><b>Kestrel</b> dock at the outpost</p></div>
+    <div class="step hot"><h3>The model picks the order</h3><p>cover me <b>protect</b></p><p>dock at the outpost <b>dock</b></p></div>
+    <div class="step"><h3>Code finds the target</h3><p>protect <b>you</b></p><p>dock <b>Tyudun Rest Outpost</b></p></div>
+  </div>
+  <div class="two">
+    <div><h3>Reflexes don't wait for the model</h3><p>Every couple of seconds, plain code checks your ships. One taking too much fire breaks off and comes back when it is safe. Ships that follow you cover you when you are shot at. A ship you told to hold stays put.</p></div>
+    <div><h3>It can't pick a target that isn't there</h3><p>The model chooses from 14 orders, “just talking” or “can't do that”. Attacks only go to ships the game marks as hostile. RED never flies your own ship, and spends only what you allow in the game.</p></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <figure><img src="in-game.png" width="1280" height="720" loading="lazy" alt="The game's AI companions page. RED leads the Lancer and the Kestrel, and the talk panel shows orders and RED's answers"><figcaption>RED on the game's own AI companions page, in a test game.</figcaption></figure>
+</section>
+
+<section id="models" class="band red">
+  <h2>The best of four, tested on 40 phrases it had never seen</h2>
+  <p class="lead">Measured on a Ryzen 9 9900X using 6 threads, while a test game was running. Every model ran on the processor only.</p>
+  <div id="bars"></div>
+  <p class="lead">Qwen3.5 2B is the default and takes about 1.6 GB of memory. The time is for one order; a spoken answer to a question takes 1 to 3 seconds.</p>
+  <h3>What it still gets wrong</h3>
+  <p>It missed “abort, abort, get clear of here”, “disengage and head for safety”, “gather up the wreckage” and “as you were”. Answers to questions can also slip on details, as in “how are the ships doing?” at the top, where it says you are following an enemy.</p>
+</section>
+
+<section id="start" class="band pale">
+  <h2>Flying with RED</h2>
+  <ol>
+    <li><h3>Install the model runner</h3><p>Open PowerShell and run this, then close the window.</p><pre>winget install ggml.llamacpp</pre><p>Already use Unsloth Studio? RED finds its copy, so skip this step.</p></li>
+    <li><h3>Get RED and its model</h3><p><a href="https://github.com/iladin/galaxy-unwritten-ai-pilot/archive/refs/heads/main.zip">Download RED</a> and unzip it. Then <a href="https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf">download the model</a> (1.3 GB) into the <code>models</code> folder inside it.</p></li>
+    <li><h3>Take RED on board</h3><p>In the game press <kbd>P</kbd>, open <b>AI companions</b>, type <code>RED</code> and press <b>Take on board</b>. Tick the ships it may lead and press <b>Entrust to RED</b>.</p></li>
+    <li><h3>Start it and talk</h3><p>Double-click <code>start-pilot.bat</code> and keep its window open. Type to RED on the companions page, or in flight with the game's talk key.</p></li>
+  </ol>
+  <p class="need">You need Windows, the Steam version of the game and <a href="https://www.python.org/downloads/">Python 3.9 or newer</a>. Made and tested with game version 1.0.8. Voice and the effect on frame rate haven't been tested. If the game stutters, start it with <code>start-pilot.bat --threads 3</code>.</p>
+</section>
+
+<section class="band dark">
+  <div class="two">
+    <div><h2>Bring your own model</h2><p>Any chat model in GGUF form can fly. Put yours next to the default and let the included test compare them.</p><pre>python bench.py "models\*.gguf" --show</pre></div>
+    <div><h2>Teach it your words</h2><p>Every line, order and answer is saved on your PC and sent nowhere. When RED gets something wrong, add the sentence to its examples, or collect enough to train a model of your own.</p></div>
+  </div>
+</section>
+</main>
+<footer class="band red"><p>A fan project, not affiliated with the makers of Galaxy Unwritten. See also <a href="https://iladin.github.io/galaxy-unwritten-telemetry/">Galaxy Unwritten Telemetry</a>.</p></footer>
+<script src="lines.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

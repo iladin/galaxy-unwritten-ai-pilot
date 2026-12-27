@@ -1,0 +1,11 @@
+{
+  "id": "PilotRig",
+  "name": "Pilot Rig (test only)",
+  "version": "1.0",
+  "author": "",
+  "description": "Test rig for the local AI pilot. Safe to delete.",
+  "format": 2,
+  "game_version": "1.0.8",
+  "order": 100,
+  "enabled": false
+}

@@ -1,0 +1,1 @@
+Put the model file (.gguf) in this folder. See README.md for the download link.

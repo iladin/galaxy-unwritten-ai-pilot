@@ -1,0 +1,4 @@
+models/*.gguf
+recordings/
+server.log
+__pycache__/
