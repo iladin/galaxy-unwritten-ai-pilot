@@ -67,3 +67,7 @@ No packages to install. `python test_pilot.py` checks the reflexes without the g
 fights with `gu_modder play`. The website is in `docs/`; its answers in `docs/lines.js` were recorded from the default model.
 
 A fan project, not affiliated with the makers of Galaxy Unwritten.
+
+## License
+
+[MIT](LICENSE). Galaxy Unwritten, llama.cpp and the AI models belong to their makers and have their own terms.
